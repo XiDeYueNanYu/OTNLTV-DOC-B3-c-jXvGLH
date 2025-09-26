@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学习越南语请联系Wx:XiDeYueNanYu</title>
+    <style>
+        body {
+            background-color: #f7fbf3;
+            margin-bottom: 60px;
+        }
+        #infoBox { 
+            width: 100%; 
+            max-width: 700px;
+            height: 100px; 
+            margin: 0 auto; 
+            border: 1px solid #ccc; 
+            background: #68838B; 
+            color: #D2B48C; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: clamp(40px, 5vw, 60px);
+            font-weight: bold;
+        }
+        #contactBox { 
+            width: 100%; 
+            max-width: 700px;
+            height: 45px; 
+            margin: 0px auto; 
+            border: 1px solid #ccc; 
+            background: #68838B; 
+            color: #D2B48C; 
+            display: flex; 
+            align-items: center; 
+            justify-content: left; 
+            padding-left: 20px;
+            font-size: clamp(12px, 2vw, 15px); 
+            font-weight: bold;
+        }
+        .image-frame {
+            max-width: 700px;
+            margin: 20px auto 0 auto;
+            border: 10px solid #957652;
+            border-radius: 10px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            display: none;
+            overflow: hidden;
+        }
+        .image-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .content-box {
+            max-width: 700px;
+            margin: 20px auto;
+            padding: 50px;
+            border: 10px solid #957652;
+            border-radius: 10px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            font-size: 30px;
+            font-family: Arial;
+            color: #222322;
+            line-height: 3;
+            text-align: justify;
+        }
+        .translated-word {
+            position: relative;
+            display: inline-block;
+            white-space: nowrap;
+            line-height: 1.3;
+            background-color: #bfcdbf;
+            color: #000000;
+            padding: 4px 4px;
+            border-radius: 2px;
+        }
+        .translation {
+            position: absolute;
+            top: -29px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            background-color: #eddabc;
+            color: #313a2d;
+            padding: 4px 4px;
+            border-radius: 1px;
+            white-space: nowrap;
+            z-index: 1;
+            line-height: 1;
+        }
+        .original {
+            display: inline;
+            line-height: 1;
+        }
+        .floating-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background-color: #f0f0f0;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            display: block;
+            z-index: 1000;
+        }
+        #audioPlayer {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        .time-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .time-box-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .floating-controls p#timeDisplay {
+            font-size: 28px;
+            color: #FFFFFF;
+            background-color: #000000;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 0;
+        }
+        .floating-controls .time-box {
+            font-size: 16px;
+            color: #FFFFFF;
+            background-color: #555555;
+            padding: 5px 10px;
+            border-radius: 5px;
+            min-width: 60px;
+        }
+        .tua-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+        .control-button {
+            width: 50px;
+            height: 50px;
+            background-color: #363535;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .control-button:disabled {
+            background-color: #888888;
+            cursor: not-allowed;
+        }
+        .control-button:hover:not(:disabled) {
+            background-color: #000000;
+        }
+        .pause-play-button {
+            background-color: #FF4500;
+        }
+        .pause-play-button:hover {
+            background-color: #CC3700;
+        }
+        .toggle-button {
+            background-color: #4682B4;
+        }
+        .toggle-button:hover {
+            background-color: #ffffff;
+        }
+        .loop-button {
+            background-color: #3c923c;
+        }
+        .loop-button:hover {
+            background-color: #347d34;
+        }
+        .clear-button {
+            background-color: #bc3f13;
+        }
+        .clear-button:hover {
+            background-color: #d15124;
+        }
+        .toggle-translation-button {
+            background-color: #6A5ACD;
+        }
+        .toggle-translation-button:hover {
+            background-color: #ffffff;
+        }
+        .active {
+            background-color: #ffffff; 
+            border-radius: 5px;
+        }
+        @media (max-width: 400px) {
+            .control-button {
+                width: 40px;
+                height: 40px;
+                font-size: 14px;
+            }
+            .floating-controls p#timeDisplay {
+                font-size: 20px;
+            }
+            .floating-controls .time-box {
+                font-size: 12px;
+                min-width: 50px;
+            }
+        }
+        #quizContainer {
+            display: none;
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            color: #53686f;
+            font-size: 25px;
+            font-weight: bold;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 18px;
+            color: #53686f;
+            border: 5px solid #53686f;
+            border-radius: 10px;
+            background-color: #ffffff;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .options label {
+            display: block;
+            margin: 15px 0;
+            cursor: pointer;
+            color: #21292c;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 10px;
+            display: none;
+            border: 5px solid #53686f;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #ffffff;
+            color: #007a33;
+        }
+        .wrong-answer {
+            color: #f65936;
+            margin: 10px 0;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        #submitQuiz {
+            font-family: Arial, sans-serif;
+            padding: 10px 20px;
+            border: 3px solid #53686f;
+            background-color: #FF6820;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        #submitQuiz:hover {
+            background-color: #ff844a;
+        }
+        .floating-mode-bar {
+            position: fixed;
+            bottom: 0px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #68838B;
+            padding: 10px;
+            border-radius: 5px;
+            box-shadow: 0 0px 5px rgba(0, 0, 0, 1);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            z-index: 1000;
+            width: 900px;
+        }
+        .mode-button {
+            padding: 10px 20px;
+            border: 0px solid #ccc;
+            background: #95a8ad;
+            color: #293437;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: border-color 0.3s;
+        }
+        .mode-button.active {
+            border: 2px solid #ffffff;
+            background: #f0f0f0;
+            color: #293437;
+        }
+        /* Mobile styles */
+        @media (max-width: 768px) { 
+            body {
+                background-color: #f7fbf3;
+                margin-bottom: 60px;
+            }
+            #infoBox { 
+                width: 90%; 
+                height: 120px; 
+                margin: 0 auto; 
+                border: 1px solid #ccc; 
+                background: #68838B; 
+                color: #D2B48C; 
+                display: flex; 
+                align-items: center; 
+                justify-content: center; 
+                font-size: 60px; 
+                font-weight: bold;
+            }
+            #contactBox { 
+                width: 90%; 
+                height: 50px; 
+                margin: 0px auto; 
+                border: 1px solid #ccc; 
+                background: #68838B; 
+                color: #D2B48C; 
+                display: flex; 
+                align-items: center; 
+                justify-content: left; 
+                padding-left: 20px;
+                font-size: 20px; 
+                font-weight: bold;
+            }
+            .image-frame {
+                width: 90%;
+                max-width: 700px;
+                margin: 10 screen auto 0 auto;
+                border: 10px solid #957652;
+                border-radius: 10px;
+                background-color: #ffffff;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+                display: none;
+                overflow: hidden;
+            }
+            .image-frame img {
+                width: 100%;
+                height: auto;
+                display: block;
+            }
+            .content-box {
+                max-width: 700px;
+                margin: 10px auto;
+                padding: 20px;
+                padding-top: 50px;
+                padding-bottom: 90px;
+                border: 10px solid #957652;
+                border-radius: 10px;
+                background-color: #ffffff;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+                font-size: 19px;
+                font-family: Arial;
+                color: #222322;
+                line-height: 3.5;
+                text-align: justify;
+            }
+            .translated-word {
+                position: relative;
+                display: inline-block;
+                white-space: nowrap;
+                line-height: 1.3;
+                background-color: #bfcdbf;
+                color: #000000;
+                padding: 3px 3px;
+                border-radius: 2px;
+            }
+            .translation {
+                position: absolute;
+                top: -25px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 13px;
+                background-color: #eddabc;
+                color: #313a2d;
+                padding: 4px 4px;
+                border-radius: 1px;
+                white-space: nowrap;
+                z-index: 1;
+                line-height: 1;
+            }
+            .original {
+                display: inline;
+                line-height: 1;
+            }
+            .floating-controls {
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background-color: #f0f0f0;
+                padding: 10px;
+                border-radius: 5px;
+                box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+                text-align: center;
+                display: block;
+                z-index: 1000;
+            }
+            #audioPlayer {
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            .time-row {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: 10px;
+                margin-bottom: 10px;
+            }
+            .time-box-group {
+                display: flex;
+                justify-content: center;
+                gap: 10px;
+            }
+            .button-group {
+                display: flex;
+                justify-content: center;
+                gap: 10px;
+            }
+            .floating-controls p#timeDisplay {
+                font-size: 28px;
+                color: #FFFFFF;
+                background-color: #000000;
+                padding: 5px 10px;
+                border-radius: 5px;
+                cursor: pointer;
+                margin: 0;
+            }
+            .floating-controls .time-box {
+                font-size: 16px;
+                color: #FFFFFF;
+                background-color: #555555;
+                padding: 5px 10px;
+                border-radius: 5px;
+                min-width: 60px;
+            }
+            .tua-buttons {
+                display: flex;
+                justify-content: center;
+                gap: 5px;
+                margin-bottom: 10px;
+                flex-wrap: wrap;
+            }
+            .action-buttons {
+                display: flex;
+                justify-content: center;
+                gap: 10px;
+            }
+            .control-button {
+                width: 50px;
+                height: 50px;
+                background-color: #363535;
+                color: white;
+                border: none;
+                border-radius: 50%;
+                font-size: 16px;
+                font-weight: bold;
+                cursor: pointer;
+                display: inline-flex;
+                justify-content: center;
+                align-items: center;
+            }
+            .control-button:disabled {
+                background-color: #888888;
+                cursor: not-allowed;
+            }
+            .control-button:hover:not(:disabled) {
+                background-color: #000000;
+            }
+            .pause-play-button {
+                background-color: #FF4500;
+            }
+            .pause-play-button:hover {
+                background-color: #CC3700;
+            }
+            .toggle-button {
+                background-color: #4682B4;
+            }
+            .toggle-button:hover {
+                background-color: #36648B;
+            }
+            .loop-button {
+                background-color: #3c923c;
+            }
+            .loop-button:hover {
+                background-color: #347d34;
+            }
+            .clear-button {
+                background-color: #bc3f13;
+            }
+            .clear-button:hover {
+                background-color: #d15124;
+            }
+            .toggle-translation-button {
+                background-color: #6A5ACD;
+            }
+            .toggle-translation-button:hover {
+                background-color: #ffffff;
+            }
+            .active {
+                background-color: #ffffff; 
+                border-radius: 5px;
+            }
+            @media (max-width: 400px) {
+                .control-button {
+                    width: 40px;
+                    height: 40px;
+                    font-size: 14px;
+                }
+                .floating-controls p#timeDisplay {
+                    font-size: 20px;
+                }
+                .floating-controls .time-box {
+                    font-size: 12px;
+                    min-width: 50px;
+                }
+            }
+            #quizContainer {
+                display: none;
+                font-family: Arial, sans-serif;
+                max-width: 800px;
+                margin: 20px auto;
+                padding: 20px;
+                color: #53686f;
+                font-size: 25px;
+                font-weight: bold;
+            }
+            .question {
+                margin-bottom: 20px;
+                padding: 18px;
+                color: #53686f;
+                border: 5px solid #53686f;
+                border-radius: 10px;
+                background-color: #ffffff;
+                font-size: 16px;
+                font-weight: bold;
+            }
+            .options label {
+                display: block;
+                margin: 15px 0;
+                cursor: pointer;
+                color: #21292c;
+                font-size: 16px;
+                font-weight: bold;
+            }
+            #result {
+                margin-top: 20px;
+                padding: 10px;
+                display: none;
+                border: 5px solid #53686f;
+                border-radius: 5px;
+                font-size: 16px;
+                font-weight: bold;
+                background-color: #ffffff;
+                color: #007a33;
+            }
+            .wrong-answer {
+                color: #f65936;
+                margin: 10px 0;
+                font-size: 16px;
+                font-weight: bold;
+            }
+            #submitQuiz {
+                font-family: Arial, sans-serif;
+                padding: 10px 20px;
+                border: 3px solid #53686f;
+                background-color: #FF6820;
+                border-radius: 5px;
+                color: white;
+                cursor: pointer;
+                font-size: 18px;
+                font-weight: bold;
+            }
+            #submitQuiz:hover {
+                background-color: #ff844a;
+            }
+            .floating-mode-bar {
+                position: fixed;
+                bottom: 0px;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: #68838B;
+                padding: 10px;
+                border-radius: 5px;
+                box-shadow: 0 0px 5px rgba(0, 0, 0, 1);
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+                z-index: 1000;
+                width: 100%;
+            }
+            .mode-button {
+                padding: 10px 20px;
+                border: 0px solid #ccc;
+                background: #95a8ad;
+                color: #293437;
+                font-size: 20px;
+                font-weight: bold;
+                cursor: pointer;
+                border-radius: 5px;
+                transition: border-color 0.3s;
+            }
+            .mode-button.active {
+                border: 2px solid #ffffff;
+                background: #f0f0f0;
+                color: #293437;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="infoBox">习得越南语</div>
+    <div id="contactBox">讲师-阮玉煌 | Weixin：XiDeYueNanYu</div>
+    <div id="contentContainer">
+        <div class="image-frame" id="imageFrame">
+            <img id="contentImage" src="" alt="Content Image">
+        </div>
+        <div class="content-box" id="content"></div>
+    </div>
+    <div id="quizContainer">
+        <h1>回答下面问题</h1>
+        <form id="quizForm">
+            <div id="questions"></div>
+            <button type="button" id="submitQuiz" onclick="checkAnswers()">提交</button>
+        </form>
+        <div id="result"></div>
+    </div>
+    <div class="floating-controls" id="floatingControls">
+        <audio id="audioPlayer" src="lesson.wav" controls></audio>
+        <div class="time-row">
+            <p id="timeDisplay">00:00</p>
+            <div class="time-box-group">
+                <span class="time-box" id="loopStart">--:--</span>
+                <span class="time-box" id="loopEnd">--:--</span>
+            </div>
+            <div class="button-group">
+                <button class="control-button loop-button" id="loopButton">听</button>
+                <button class="control-button clear-button" id="clearButton">删</button>
+            </div>
+        </div>
+        <div class="tua-buttons">
+            <button class="control-button" id="rewind5sButton">-5s</button>
+            <button class="control-button" id="rewind1sButton">-1s</button>
+            <button class="control-button" id="forward1sButton">+1s</button>
+            <button class="control-button" id="forward5sButton">+5s</button>
+        </div>
+        <div class="action-buttons">
+            <button class="control-button pause-play-button" id="pausePlayButton">播</button>
+            <button class="control-button toggle-button" id="toggleControlsButton">藏</button>
+        </div>
+    </div>
+    <div class="floating-mode-bar">
+        <button class="mode-button toggle-translation-button" id="toggleTranslationButton">藏</button>
+        <button class="mode-button active" id="contentMode">内容</button>
+        <button class="mode-button" id="quizMode">回答问题</button>
+    </div>
+
+    <script>
+
+const textContentData = [
+    `Cà phê trứng là một món đồ uống độc đáo, đã trở thành biểu tượng ẩm thực của Hà Nội. Món này có nguồn gốc từ Café Giảng, một trong những quán cà phê lâu đời nhất của Thủ đô. Cụ Nguyễn Văn Giảng, người sáng tạo ra cà phê trứng, đã mở quán đầu tiên vào năm 1946 tại phố Cầu Gỗ.
+
+Ban đầu, do điều kiện kinh tế khó khăn và sữa tươi khan hiếm, cụ Giảng đã nghĩ ra cách dùng trứng thay cho sữa để tạo ra một thức uống ngon với giá hợp lý. Công thức này nhanh chóng được yêu thích và trở nên nổi tiếng.
+
+Trải qua gần 80 năm, Café Giảng vẫn giữ nguyên công thức gia truyền với các nguyên liệu chính gồm trứng, sữa đặc, bột cà phê và bơ. Cách pha chế độc đáo tạo nên hương vị đặc trưng: đậm đà của cà phê, thơm ngậy của trứng gà, quyện với vị kem ngọt ngào. Ly cà phê được đặt trong cốc nước nóng để giữ nhiệt độ vừa phải.
+
+Không gian quán mang đậm nét hoài cổ với lối vào hẹp nhưng bên trong khá rộng rãi. Khách thường ngồi ở tầng hai, bên những chiếc bàn thấp, thưởng thức cà phê giữa những vật dụng mang hơi thở của Hà Nội xưa. Điều này tạo nên một không khí đặc biệt, giúp thực khách có cảm giác như được trở về quá khứ.
+
+Ngày nay, cà phê trứng đã vượt ra khỏi biên giới Việt Nam, được ghi nhận trong nhiều bảng xếp hạng ẩm thực quốc tế. Nhiều người nổi tiếng thế giới cũng đã thưởng thức và ca ngợi món đồ uống đặc biệt này. Điều này góp phần quảng bá văn hóa ẩm thực Việt Nam ra thế giới.
+
+Café Giảng không chỉ là một quán cà phê mà còn là niềm tự hào của gia đình cụ Nguyễn Văn Giảng. Con cháu của cụ vẫn tiếp tục gìn giữ và phát triển thương hiệu này, coi đó như một di sản văn hóa cần được bảo tồn và phát huy.
+
+Thói quen uống cà phê của người Hà Nội đã tạo nên một nét văn hóa độc đáo. Những quán cà phê nhỏ, yên tĩnh như Café Giảng đã trở thành một phần không thể thiếu của đời sống đô thị. Giữa nhịp sống hiện đại của Thủ đô, Café Giảng vẫn giữ được hương vị cà phê trứng truyền thống, góp phần tạo nên bản sắc văn hóa ẩm thực của Hà Nội và Việt Nam.`
+];
+const dictionary = {
+"cà phê trứng": "鸡蛋咖啡",
+"món": "道",
+"đồ uống": "饮料",
+"độc đáo": "独特",
+"đã": "已经",
+"trở thành": "成为",
+"biểu tượng": "象征",
+"ẩm thực": "美食",
+"hà nội": "河内",
+"có": "有",
+"nguồn gốc": "起源",
+"café giảng": "讲咖啡",
+"một": "一",
+"trong": "在",
+"những": "一些",
+"quán": "店",
+"cà phê": "咖啡",
+"lâu đời": "古老",
+"nhất": "最",
+"thủ đô": "首都",
+"cụ": "先生",
+"nguyễn văn giảng": "阮文讲",
+"người": "人",
+"sáng tạo": "创造",
+"ra": "出",
+"mở": "开",
+"đầu": "首",
+"tiên": "先",
+"vào": "在",
+"năm": "年",
+"1946": "1946",
+"tại": "在",
+"phố": "街",
+"cầu gỗ": "木桥", "Ban đầu": "起初",
+"điều kiện": "条件",
+"kinh tế": "经济",
+"khó khăn": "困难",
+"sữa tươi": "鲜奶",
+"khan hiếm": "稀缺",
+"Giảng": "讲",
+"nghĩ ra": "想出",
+"cách": "方法",
+"trứng": "鸡蛋",
+"thay cho": "代替",
+"sữa": "牛奶",
+"tạo ra": "制作",
+"một": "一种",
+"thức uống": "饮品",
+"ngon": "美味",
+"giá": "价格",
+"hợp lý": "合理",
+"Công thức": "配方",
+"nhanh chóng": "迅速",
+"yêu thích": "喜爱",
+"trở nên": "变得",
+"nổi tiếng": "出名", "Trải qua": "经历",
+"gần": "接近",
+"80 năm": "80 年",
+"Café Giảng": "江咖啡",
+"vẫn": "仍然",
+"giữ": "保持",
+"nguyên": "原样",
+"công thức": "配方",
+"gia truyền": "家传",
+"với": "与",
+"các": "各种",
+"nguyên liệu": "原料",
+"chính": "主要",
+"gồm": "包括",
+"trứng": "鸡蛋",
+"sữa đặc": "炼乳",
+"bột cà phê": "咖啡粉",
+"và": "和",
+"bơ": "黄油",
+"Cách": "方式",
+"pha chế": "调制",
+"độc đáo": "独特",
+"tạo nên": "创造出",
+"hương vị": "味道",
+"đặc trưng": "特色",
+"đậm đà": "浓郁",
+"của": "的",
+"cà phê": "咖啡",
+"thơm ngậy": "香浓",
+"trứng gà": "鸡蛋",
+"quyện": "融合",
+"với": "与",
+"vị": "味道",
+"kem": "奶油",
+"ngọt ngào": "甜美",
+"Ly": "杯",
+"cà phê": "咖啡",
+"được": "被",
+"đặt": "放置",
+"trong": "在",
+"cốc": "杯子",
+"nước nóng": "热水",
+"để": "为了",
+"giữ": "保持",
+"nhiệt độ": "温度",
+"vừa phải": "适中", "Không gian": "空间",
+"quán": "店",
+"mang": "带有",
+"đậm": "浓厚",
+"nét": "特色",
+"hoài": "怀",
+"cổ": "古",
+"với": "以",
+"lối": "方式",
+"vào": "进入",
+"hẹp": "狭窄",
+"nhưng": "但",
+"bên": "里面",
+"trong": "内部",
+"khá": "相当",
+"rộng": "宽敞",
+"rãi": "宽敞",
+"Khách": "客人",
+"thường": "通常",
+"ngồi": "坐",
+"ở": "在",
+"tầng": "层",
+"hai": "二",
+"những": "那些",
+"chiếc": "张",
+"bàn": "桌子",
+"thấp": "低",
+"thưởng": "享受",
+"thức": "品味",
+"cà": "咖啡",
+"phê": "咖啡",
+"giữa": "在",
+"vật": "物品",
+"dụng": "用具",
+"hơi": "气息",
+"thở": "呼吸",
+"của": "的",
+"Hà": "河",
+"Nội": "内",
+"xưa": "古",
+"Điều": "这",
+"này": "这",
+"tạo": "创造",
+"nên": "出",
+"một": "一种",
+"không": "空间",
+"khí": "气氛",
+"đặc": "特别",
+"biệt": "独特",
+"giúp": "帮助",
+"thực": "实际",
+"khách": "客人",
+"có": "有",
+"cảm": "感觉",
+"giác": "觉",
+"như": "像",
+"được": "被",
+"trở": "回到",
+"về": "回到",
+"quá": "过去",
+"khứ": "过去", "Ngày": "日",
+"nay": "今",
+"cà phê": "咖啡",
+"trứng": "蛋",
+"vượt": "超越",
+"ra": "出",
+"khỏi": "离开",
+"biên": "边界",
+"giới": "界",
+"Việt Nam": "越南",
+"được": "被",
+"ghi": "记录",
+"nhận": "认可",
+"trong": "在",
+"nhiều": "许多",
+"bảng": "榜单",
+"xếp": "排列",
+"hạng": "等级",
+"ẩm thực": "美食",
+"quốc tế": "国际", "Giảng": "讲",
+"quán": "店",
+"cà phê": "咖啡",
+"niềm": "份",
+"tự hào": "自豪",
+"gia đình": "家庭",
+"cụ": "老先生",
+"Nguyễn Văn Giảng": "阮文讲",
+"Con": "子女",
+"cháu": "孙子",
+"tiếp tục": "继续",
+"gìn giữ": "维护",
+"phát triển": "发展",
+"thương hiệu": "品牌",
+"này": "这个",
+"coi": "视为",
+"đó": "它",
+"như": "如同",
+"di sản": "遗产",
+"văn hóa": "文化",
+"cần": "需要",
+"bảo tồn": "保护",
+"phát huy": "发扬", "uống": "喝",
+"cà phê": "咖啡",
+"Hà Nội": "河内",
+"tạo": "创造",
+"nét": "特色",
+"văn hóa": "文化",
+"đáo": "独特",
+"quán": "店",
+"yên tĩnh": "安静",
+"Café Giảng": "讲咖啡",
+"trở thành": "成为",
+"phần": "部分",
+"thể thiếu": "不可或缺",
+"đời sống": "生活",
+"đô thị": "都市",
+"nhịp sống": "生活节奏",
+"hiện đại": "现代",
+"Thủ đô": "首都",
+"giữ được": "保持",
+"hương vị": "风味",
+"truyền thống": "传统",
+"góp phần": "贡献",
+"tạo nên": "形成",
+"bản sắc": "特色",
+"ẩm thực": "饮食",
+"Việt Nam": "越南"
+};
+const quizData = [
+    {
+        question: "Cà phê trứng có nguồn gốc từ đâu?",
+        options: ["Café Giảng", "Phố Cầu Gỗ", "Hà Nội", "Việt Nam"],
+        correct: "Café Giảng"
+    },
+    {
+        question: "Tại sao cụ Nguyễn Văn Giảng lại nghĩ ra cách dùng trứng thay cho sữa?",
+        options: ["Vì trứng rẻ hơn sữa", "Do điều kiện kinh tế khó khăn và sữa tươi khan hiếm", "Vì trứng có hương vị ngon hơn", "Do trứng dễ tìm hơn sữa"],
+        correct: "Do điều kiện kinh tế khó khăn và sữa tươi khan hiếm"
+    },
+    {
+        question: "Theo đoạn trích, Café Giảng được mở vào năm nào?",
+        options: ["1945", "1946", "1947", "1948"],
+        correct: "1946"
+    },
+    {
+        question: "Theo đoạn trích, Café Giảng giữ nguyên công thức gia truyền gồm những nguyên liệu chính nào?",
+        options: ["Trứng, sữa đặc, bột cà phê và bơ", "Trứng, sữa tươi, bột cà phê và bơ", "Trứng, sữa đặc, bột cà phê và đường", "Trứng, sữa tươi, bột cà phê và đường"],
+        correct: "Trứng, sữa đặc, bột cà phê và bơ"
+    },
+    {
+        question: "Không gian quán Café Giảng có đặc điểm gì?",
+        options: ["Hiện đại và sang trọng", "Mang đậm nét hoài cổ", "Nhỏ và chật chội", "Mở rộng và thoáng đãng"],
+        correct: "Mang đậm nét hoài cổ"
+    },
+    {
+        question: "Từ “hương vị đặc trưng” trong đoạn trích có thể được hiểu là gì?",
+        options: ["Hương vị độc đáo và riêng biệt", "Hương vị phổ biến và thông thường", "Hương vị lạ và không quen thuộc", "Hương vị nhạt nhẽo và không đặc sắc"],
+        correct: "Hương vị độc đáo và riêng biệt"
+    },
+    {
+        question: "Vì sao cà phê trứng được đặt trong cốc nước nóng?",
+        options: ["Để giữ nhiệt độ vừa phải", "Để làm nguội nhanh hơn", "Để tránh bị đổ", "Để tăng hương vị"],
+        correct: "Để giữ nhiệt độ vừa phải"
+    },
+    {
+        question: "Theo đoạn trích, Café Giảng có vai trò gì trong gia đình cụ Nguyễn Văn Giảng?",
+        options: ["Là một quán cà phê nổi tiếng", "Là niềm tự hào và di sản văn hóa cần được bảo tồn", "Là một nguồn thu nhập chính", "Là một địa điểm du lịch hấp dẫn"],
+        correct: "Là niềm tự hào và di sản văn hóa cần được bảo tồn"
+    },
+    {
+        question: "Theo đoạn trích, cà phê trứng đã đóng góp gì cho văn hóa ẩm thực Việt Nam?",
+        options: ["Làm nổi bật văn hóa cà phê của Hà Nội", "Quảng bá văn hóa ẩm thực Việt Nam ra thế giới", "Tạo ra một món ăn mới cho người dân", "Làm thay đổi thói quen uống cà phê của người Việt"],
+        correct: "Quảng bá văn hóa ẩm thực Việt Nam ra thế giới"
+    },
+    {
+        question: "Tại sao Café Giảng lại là một phần không thể thiếu của đời sống đô thị Hà Nội?",
+        options: ["Vì nó là quán cà phê duy nhất ở Hà Nội", "Vì nó tạo ra một không khí đặc biệt và giữ được hương vị truyền thống", "Vì nó có không gian rộng rãi và hiện đại", "Vì nó là nơi gặp gỡ của nhiều người nổi tiếng"],
+        correct: "Vì nó tạo ra một không khí đặc biệt và giữ được hương vị truyền thống"
+    },
+    {
+        question: "Câu nào là câu sai trong 4 câu dưới đây?",
+        options: ["Cà phê trứng là món đồ uống biểu tượng của Hà Nội.", "Cà phê trứng ban đầu được làm từ sữa tươi.", "Cà phê trứng đã được ghi nhận trong nhiều bảng xếp hạng ẩm thực quốc tế.", "Con cháu của cụ Nguyễn Văn Giảng vẫn tiếp tục phát triển thương hiệu Café Giảng."],
+        correct: "Cà phê trứng ban đầu được làm từ sữa tươi."
+    },
+    {
+        question: "Cụm từ “giữ nguyên công thức gia truyền” trong đoạn trích có ý nghĩa gì?",
+        options: ["Không thay đổi công thức ban đầu", "Thay đổi công thức để phù hợp với khẩu vị hiện đại", "Thêm các nguyên liệu mới vào công thức", "Loại bỏ các nguyên liệu không cần thiết"],
+        correct: "Không thay đổi công thức ban đầu"
+    }
+];
+
+        // Xử lý hiển thị văn bản với từ điển
+        const content = document.getElementById('content');
+        let showTranslation = false; // Default to hide translations
+
+        function renderText() {
+            let html = textContentData[0].replace(/\n/g, "<br>");
+            if (showTranslation) {
+                const sortedKeys = Object.keys(dictionary).sort((a, b) => b.length - a.length);
+                const replacements = [];
+
+                // Bước 1: Tìm và lưu trữ các cụm từ khớp
+                sortedKeys.forEach(key => {
+                    const regex = new RegExp(`(\\b|[.,!?\\n\\s]|^)(${key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})(\\b|[.,!?\\n\\s]|$)`, 'gi');
+                    let match;
+                    while ((match = regex.exec(html)) !== null) {
+                        const start = match.index + match[1].length;
+                        const end = start + match[2].length;
+                        replacements.push({
+                            start,
+                            end,
+                            original: match[2],
+                            prefix: match[1],
+                            suffix: match[3],
+                            translation: dictionary[key]
+                        });
+                    }
+                });
+
+                // Bước 2: Sắp xếp các lần khớp theo vị trí bắt đầu (start)
+                replacements.sort((a, b) => a.start - b.start);
+
+                // Bước 3: Lọc các lần khớp để loại bỏ chồng lấn
+                const filteredReplacements = [];
+                let lastEnd = -1;
+                for (const replacement of replacements) {
+                    if (replacement.start >= lastEnd) {
+                        filteredReplacements.push(replacement);
+                        lastEnd = replacement.end;
+                    }
+                }
+
+                // Bước 4: Thay thế các cụm từ đã khớp, từ phải sang trái để tránh ảnh hưởng chỉ số
+                for (let i = filteredReplacements.length - 1; i >= 0; i--) {
+                    const { start, end, original, prefix, suffix, translation } = filteredReplacements[i];
+                    const translatedHtml = `${prefix}<span class="translated-word"><span class="translation">${translation}</span><span class="original">${original}</span></span>${suffix}`;
+                    html = html.slice(0, start - prefix.length) + translatedHtml + html.slice(end + suffix.length);
+                }
+            }
+            content.innerHTML = html;
+        }
+
+        // Xử lý hiển thị ảnh
+        const imageFrame = document.getElementById('imageFrame');
+        const contentImage = document.getElementById('contentImage');
+        const imageSrc = "anhminhhoa.png"; // Tên file ảnh cụ thể trong cùng thư mục
+        function renderImage() {
+            if (imageSrc) {
+                contentImage.src = imageSrc;
+                imageFrame.style.display = 'block';
+            } else {
+                imageFrame.style.display = 'none';
+            }
+        }
+
+        // Gọi hàm renderText và renderImage khi khởi tạo
+        renderText();
+        renderImage();
+
+        // Xử lý audio và bảng điều khiển
+        const audioPlayer = document.getElementById("audioPlayer");
+        const floatingControls = document.getElementById("floatingControls");
+        const timeDisplay = floatingControls.querySelector("#timeDisplay");
+        const loopStart = floatingControls.querySelector("#loopStart");
+        const loopEnd = floatingControls.querySelector("#loopEnd");
+        const loopButton = floatingControls.querySelector("#loopButton");
+        const clearButton = floatingControls.querySelector("#clearButton");
+        const rewind5sButton = floatingControls.querySelector("#rewind5sButton");
+        const rewind1sButton = floatingControls.querySelector("#rewind1sButton");
+        const forward1sButton = floatingControls.querySelector("#forward1sButton");
+        const forward5sButton = floatingControls.querySelector("#forward5sButton");
+        const pausePlayButton = floatingControls.querySelector("#pausePlayButton");
+        const toggleControlsButton = floatingControls.querySelector("#toggleControlsButton");
+        const toggleTranslationButton = document.getElementById("toggleTranslationButton");
+        const tuaButtons = floatingControls.querySelector(".tua-buttons");
+
+        function formatTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${minutes.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function updateTimeDisplay(displayElement) {
+            displayElement.textContent = formatTime(audioPlayer.currentTime);
+        }
+
+        let customLoopStart = null;
+        let customLoopEnd = null;
+        let clickCount = 0;
+        let isLooping = false;
+
+        const updateInterval = setInterval(() => updateTimeDisplay(timeDisplay), 1000);
+
+        audioPlayer.ontimeupdate = function() {
+            updateTimeDisplay(timeDisplay);
+            if (isLooping && customLoopStart !== null && customLoopEnd !== null) {
+                if (audioPlayer.currentTime >= customLoopEnd) {
+                    audioPlayer.currentTime = customLoopStart;
+                }
+            }
+        };
+
+        timeDisplay.onclick = () => {
+            if (audioPlayer.paused) {
+                clickCount++;
+                if (clickCount === 1) {
+                    customLoopStart = audioPlayer.currentTime;
+                    loopStart.textContent = formatTime(customLoopStart);
+                } else if (clickCount === 2) {
+                    customLoopEnd = audioPlayer.currentTime;
+                    if (customLoopEnd <= customLoopStart) {
+                        customLoopEnd = null;
+                        loopEnd.textContent = "--:--";
+                    } else {
+                        loopEnd.textContent = formatTime(customLoopEnd);
+                    }
+                    clickCount = 0;
+                }
+            }
+        };
+
+        rewind5sButton.onclick = () => {
+            if (!isLooping) {
+                audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - 5);
+                updateTimeDisplay(timeDisplay);
+            }
+        };
+        rewind1sButton.onclick = () => {
+            if (!isLooping) {
+                audioPlayer.currentTime = Math.max(0, audioPlayer.currentTime - 1);
+                updateTimeDisplay(timeDisplay);
+            }
+        };
+        forward1sButton.onclick = () => {
+            if (!isLooping) {
+                audioPlayer.currentTime = Math.min(audioPlayer.duration, audioPlayer.currentTime + 1);
+                updateTimeDisplay(timeDisplay);
+            }
+        };
+        forward5sButton.onclick = () => {
+            if (!isLooping) {
+                audioPlayer.currentTime = Math.min(audioPlayer.duration, audioPlayer.currentTime + 5);
+                updateTimeDisplay(timeDisplay);
+            }
+        };
+
+        pausePlayButton.onclick = () => {
+            if (audioPlayer.paused) {
+                audioPlayer.play();
+                pausePlayButton.textContent = "停";
+            } else {
+                audioPlayer.pause();
+                pausePlayButton.textContent = "播";
+            }
+        };
+
+        loopButton.onclick = () => {
+            if (customLoopStart !== null && customLoopEnd !== null) {
+                audioPlayer.currentTime = customLoopStart;
+                audioPlayer.play();
+                isLooping = true;
+                rewind5sButton.disabled = true;
+                rewind1sButton.disabled = true;
+                forward1sButton.disabled = true;
+                forward5sButton.disabled = true;
+            }
+        };
+
+        clearButton.onclick = () => {
+            customLoopStart = null;
+            customLoopEnd = null;
+            loopStart.textContent = "--:--";
+            loopEnd.textContent = "--:--";
+            clickCount = 0;
+            isLooping = false;
+            rewind5sButton.disabled = false;
+            rewind1sButton.disabled = false;
+            forward1sButton.disabled = false;
+            forward5sButton.disabled = false;
+        };
+
+        let controlsVisible = true;
+        toggleControlsButton.onclick = () => {
+            if (controlsVisible) {
+                timeDisplay.style.display = "none";
+                tuaButtons.style.display = "none";
+                pausePlayButton.style.display = "none";
+                loopStart.style.display = "none";
+                loopEnd.style.display = "none";
+                loopButton.style.display = "none";
+                clearButton.style.display = "none";
+                toggleControlsButton.textContent = "示";
+                controlsVisible = false;
+            } else {
+                timeDisplay.style.display = "inline-block";
+                tuaButtons.style.display = "flex";
+                pausePlayButton.style.display = "inline-flex";
+                loopStart.style.display = "inline-block";
+                loopEnd.style.display = "inline-block";
+                loopButton.style.display = "inline-flex";
+                clearButton.style.display = "inline-flex";
+                toggleControlsButton.textContent = "藏";
+                controlsVisible = true;
+            }
+        };
+
+        toggleTranslationButton.onclick = () => {
+            showTranslation = !showTranslation;
+            toggleTranslationButton.textContent = showTranslation ? "藏" : "示";
+            renderText();
+        };
+
+        audioPlayer.onpause = audioPlayer.onended = function() {
+            pausePlayButton.textContent = "播";
+        };
+
+        // Biến lưu trữ vị trí cuộn và lựa chọn
+        let contentScrollPosition = 0;
+        let quizScrollPosition = 0;
+        let userSelections = {};
+        let isSubmitted = false;
+
+        // Hiển thị câu hỏi và khôi phục lựa chọn
+        function loadQuiz() {
+            const questionsDiv = document.getElementById('questions');
+            questionsDiv.innerHTML = '';
+            quizData.forEach((item, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                
+                const questionTitle = document.createElement('h3');
+                questionTitle.textContent = `Câu ${index + 1}: ${item.question}`;
+                questionDiv.appendChild(questionTitle);
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+                
+                item.options.forEach(option => {
+                    const label = document.createElement('label');
+                    const isChecked = userSelections[`question${index}`] === option ? 'checked' : '';
+                    label.innerHTML = `
+                        <input type="radio" name="question${index}" value="${option}" ${isChecked}>
+                        ${option}
+                    `;
+                    optionsDiv.appendChild(label);
+                });
+
+                questionDiv.appendChild(optionsDiv);
+                questionsDiv.appendChild(questionDiv);
+            });
+
+            // Khôi phục vị trí cuộn
+            window.scrollTo(0, quizScrollPosition);
+        }
+
+        // Lưu lựa chọn của người dùng
+        function saveSelections() {
+            quizData.forEach((_, index) => {
+                const selected = document.querySelector(`input[name="question${index}"]:checked`);
+                if (selected) {
+                    userSelections[`question${index}`] = selected.value;
+                }
+            });
+        }
+
+        // Kiểm tra đáp án
+        function checkAnswers() {
+            let score = 0;
+            const total = quizData.length;
+            let wrongAnswers = [];
+            
+            quizData.forEach((item, index) => {
+                const selected = document.querySelector(`input[name="question${index}"]:checked`);
+                if (selected) {
+                    if (selected.value === item.correct) {
+                        score++;
+                    } else {
+                        wrongAnswers.push({
+                            question: item.question,
+                            selected: selected.value,
+                            correct: item.correct
+                        });
+                    }
+                } else {
+                    wrongAnswers.push({
+                        question: item.question,
+                        selected: "未选择",
+                        correct: item.correct
+                    });
+                }
+            });
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <h3>YD-Visa-结果: ${score}/${total} 答案正确</h3>
+                <p>比例: ${(score/total * 100).toFixed(2)}%</p>
+            `;
+
+            if (wrongAnswers.length > 0) {
+                resultDiv.innerHTML += '<h4>错误答案:</h4>';
+                wrongAnswers.forEach((wrong, index) => {
+                    resultDiv.innerHTML += `
+                        <div class="wrong-answer">
+                            Câu ${quizData.findIndex(q => q.question === wrong.question) + 1}: ${wrong.question}<br>
+                            你的选择: ${wrong.selected} - 正确答案: ${wrong.correct}
+                        </div>
+                    `;
+                });
+            } else {
+                resultDiv.innerHTML += '<p>回答正确所有问题</p>';
+            }
+
+            resultDiv.scrollIntoView({ behavior: 'smooth' });
+            isSubmitted = true; // Đánh dấu đã nộp bài
+        }
+
+        // Xử lý chế độ hiển thị
+        const contentModeButton = document.getElementById('contentMode');
+        const quizModeButton = document.getElementById('quizMode');
+        const contentContainer = document.getElementById('contentContainer');
+        const quizContainer = document.getElementById('quizContainer');
+
+        contentModeButton.addEventListener('click', () => {
+            // Lưu vị trí cuộn của quiz trước khi chuyển
+            quizScrollPosition = window.scrollY;
+            saveSelections(); // Lưu lựa chọn của người dùng
+            
+            contentContainer.style.display = 'block';
+            quizContainer.style.display = 'none';
+            contentModeButton.classList.add('active');
+            quizModeButton.classList.remove('active');
+            floatingControls.style.display = 'block';
+            toggleTranslationButton.style.display = 'inline-block'; // Show translation button
+            renderText();
+            renderImage();
+            
+            // Khôi phục vị trí cuộn của content
+            window.scrollTo(0, contentScrollPosition);
+        });
+
+        quizModeButton.addEventListener('click', () => {
+            // Lưu vị trí cuộn của content trước khi chuyển
+            contentScrollPosition = window.scrollY;
+            saveSelections(); // Lưu lựa chọn của người dùng
+            
+            contentContainer.style.display = 'none';
+            quizContainer.style.display = 'block';
+            quizModeButton.classList.add('active');
+            contentModeButton.classList.remove('active');
+            floatingControls.style.display = 'none';
+            toggleTranslationButton.style.display = 'none'; // Hide translation button
+            
+            // Reset lựa chọn nếu đã nộp bài
+            if (isSubmitted) {
+                userSelections = {};
+                isSubmitted = false;
+            }
+            
+            loadQuiz();
+        });
+
+        // Mặc định hiển thị nội dung
+        contentContainer.style.display = 'block';
+        quizContainer.style.display = 'none';
+        toggleTranslationButton.style.display = 'inline-block'; // Show translation button initially
+    </script>
+</body>
+</html>
